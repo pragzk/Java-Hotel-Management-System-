@@ -2,9 +2,6 @@ package model;
 
 import java.io.Serializable;
 
-/**
- * Abstract base class representing a generic room.
- */
 public abstract class Room implements Serializable, Comparable<Room> {
     private static final long serialVersionUID = 1L;
 
@@ -15,8 +12,9 @@ public abstract class Room implements Serializable, Comparable<Room> {
 
     /**
      * Base constructor for a Room.
-     * @param roomId The room ID
-     * @param roomType The type of the room
+     * 
+     * @param roomId        The room ID
+     * @param roomType      The type of the room
      * @param pricePerNight The base price per night
      */
     protected Room(String roomId, RoomType roomType, double pricePerNight) {
@@ -28,6 +26,7 @@ public abstract class Room implements Serializable, Comparable<Room> {
 
     /**
      * Calculates the total price for a given number of nights.
+     * 
      * @param nights The number of nights to calculate the price for
      * @return The calculated total price
      */
@@ -36,28 +35,39 @@ public abstract class Room implements Serializable, Comparable<Room> {
     /**
      * @return The room ID
      */
-    public String getRoomId() { return roomId; }
+    public String getRoomId() {
+        return roomId;
+    }
 
     /**
      * @return The type of the room
      */
-    public RoomType getRoomType() { return roomType; }
+    public RoomType getRoomType() {
+        return roomType;
+    }
 
     /**
      * @return The base price per night
      */
-    public double getPricePerNight() { return pricePerNight; }
+    public double getPricePerNight() {
+        return pricePerNight;
+    }
 
     /**
      * @return True if the room is available, false otherwise
      */
-    public boolean isAvailable() { return available; }
+    public boolean isAvailable() {
+        return available;
+    }
 
     /**
      * Sets the availability status of the room.
+     * 
      * @param available Available status
      */
-    public void setAvailable(boolean available) { this.available = available; }
+    public void setAvailable(boolean available) {
+        this.available = available;
+    }
 
     /**
      * @return The string representation of the availability status

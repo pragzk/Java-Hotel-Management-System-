@@ -9,18 +9,14 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-/**
- * Service class handling all billing and revenue logic.
- */
+// Service class handling all billing and revenue logic.
+
 public class BillingService {
 
     private ArrayList<Bill> bills;
     private int billCounter;
     private static final String FILE_PATH = "data/bills.lst";
 
-    /**
-     * Constructor initializes collections and loads data.
-     */
     public BillingService() {
         bills = new ArrayList<>();
         billCounter = 1;
@@ -29,23 +25,24 @@ public class BillingService {
 
     /**
      * Generates a new bill and saves it.
-     * @param customerId The customer ID
+     * 
+     * @param customerId   The customer ID
      * @param customerName The customer name
-     * @param roomId The room ID
-     * @param roomType The room type
-     * @param checkIn The check-in date
-     * @param checkOut The check-out date
+     * @param roomId       The room ID
+     * @param roomType     The room type
+     * @param checkIn      The check-in date
+     * @param checkOut     The check-out date
      * @param ratePerNight The calculated rate per night
      * @return The generated Bill
      */
-    public Bill generateBill(String customerId, String customerName, String roomId, 
-                             RoomType roomType, LocalDate checkIn, LocalDate checkOut, 
-                             double ratePerNight) {
+    public Bill generateBill(String customerId, String customerName, String roomId,
+            RoomType roomType, LocalDate checkIn, LocalDate checkOut,
+            double ratePerNight) {
         String billId = String.format("BILL-%04d", billCounter++);
         int nights = (int) java.time.temporal.ChronoUnit.DAYS.between(checkIn, checkOut);
-        
-        Bill bill = new Bill(billId, customerId, customerName, roomId, roomType, 
-                             checkIn, checkOut, nights, ratePerNight);
+
+        Bill bill = new Bill(billId, customerId, customerName, roomId, roomType,
+                checkIn, checkOut, nights, ratePerNight);
         bills.add(bill);
         saveBillsToFile();
         return bill;
@@ -58,6 +55,7 @@ public class BillingService {
 
     /**
      * Filters bills by customer name or ID.
+     * 
      * @param query Search query
      * @return List of matching bills
      */
@@ -66,13 +64,13 @@ public class BillingService {
         if (query == null || query.trim().isEmpty()) {
             return getAllBills();
         }
-        
+
         String lowerQuery = query.toLowerCase();
         Iterator<Bill> iterator = bills.iterator();
         while (iterator.hasNext()) {
             Bill b = iterator.next();
-            if (b.getCustomerName().toLowerCase().contains(lowerQuery) || 
-                b.getCustomerId().toLowerCase().contains(lowerQuery)) {
+            if (b.getCustomerName().toLowerCase().contains(lowerQuery) ||
+                    b.getCustomerId().toLowerCase().contains(lowerQuery)) {
                 results.add(b);
             }
         }
@@ -106,8 +104,10 @@ public class BillingService {
             for (Bill b : bills) {
                 try {
                     int num = Integer.parseInt(b.getBillId().replace("BILL-", ""));
-                    if (num >= billCounter) billCounter = num + 1;
-                } catch (NumberFormatException ignored) {}
+                    if (num >= billCounter)
+                        billCounter = num + 1;
+                } catch (NumberFormatException ignored) {
+                }
             }
         }
     }

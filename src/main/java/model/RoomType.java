@@ -1,8 +1,5 @@
 package model;
 
-/**
- * Defines the available types of rooms in the hotel.
- */
 public enum RoomType {
     STANDARD, DELUXE, SUITE;
 

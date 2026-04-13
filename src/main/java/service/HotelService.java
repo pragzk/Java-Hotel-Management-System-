@@ -14,9 +14,8 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 
-/**
- * Core service class for managing rooms and bookings.
- */
+// Service class for managing rooms and bookings.
+
 public class HotelService {
 
     private ArrayList<Room> rooms;
@@ -30,6 +29,7 @@ public class HotelService {
 
     /**
      * Initializes the service, collections, and loads data.
+     * 
      * @param billingService Reference to the billing service
      */
     public HotelService(BillingService billingService) {
@@ -49,6 +49,7 @@ public class HotelService {
 
     /**
      * Adds a new room to the system.
+     * 
      * @param room The room to add
      * @throws IllegalArgumentException if room with same ID already exists
      */
@@ -84,9 +85,10 @@ public class HotelService {
         }
         return available;
     }
-    
+
     /**
      * Gets a Room object by its ID.
+     * 
      * @param roomId The target room ID
      * @return The Room object, or null if not found
      */
@@ -101,15 +103,16 @@ public class HotelService {
 
     /**
      * Books a room.
+     * 
      * @param customerName The customer's name
-     * @param customerId The customer's ID
-     * @param roomDisplay The composite display string of the selected room
-     * @param checkIn Check-in date
-     * @param checkOut Check-out date
+     * @param customerId   The customer's ID
+     * @param roomDisplay  The composite display string of the selected room
+     * @param checkIn      Check-in date
+     * @param checkOut     Check-out date
      * @return The created Booking object
      */
-    public Booking bookRoom(String customerName, String customerId, String roomDisplay, 
-                            LocalDate checkIn, LocalDate checkOut) {
+    public Booking bookRoom(String customerName, String customerId, String roomDisplay,
+            LocalDate checkIn, LocalDate checkOut) {
         String roomId = roomDisplay.split("\\|")[0].trim();
         Room targetRoom = null;
 
@@ -123,27 +126,28 @@ public class HotelService {
         if (targetRoom == null) {
             throw new IllegalArgumentException("Room not found: " + roomId);
         }
-        
+
         if (!targetRoom.isAvailable() || roomBookingMap.containsKey(roomId)) {
             throw new IllegalArgumentException("Room is already booked.");
         }
 
         String bookingId = String.format("BK-%04d", bookingCounter++);
-        Booking booking = new Booking(bookingId, customerId, customerName, roomId, 
-                                      targetRoom.getRoomType(), checkIn, checkOut);
-        
+        Booking booking = new Booking(bookingId, customerId, customerName, roomId,
+                targetRoom.getRoomType(), checkIn, checkOut);
+
         targetRoom.setAvailable(false);
         bookings.add(booking);
         roomBookingMap.put(roomId, booking);
-        
+
         saveBookingsToFile();
         saveRoomsToFile();
-        
+
         return booking;
     }
 
     /**
      * Processes a checkout.
+     * 
      * @param bookingId The ID of the booking to checkout
      * @return The generated Bill
      */
@@ -156,23 +160,24 @@ public class HotelService {
                 if (room != null) {
                     room.setAvailable(true);
                 }
-                
+
                 roomBookingMap.remove(b.getRoomId());
                 iterator.remove(); // Safe removal pattern
-                
+
                 // Polymorphic calculation done inside generateBill call conceptually:
                 // Actually, Bill needs ratePerNight. We get it from the base price.
-                // The actual total equals room.calculatePrice(nights), so derived ratePerNight = price / nights.
+                // The actual total equals room.calculatePrice(nights), so derived ratePerNight
+                // = price / nights.
                 double actualTotal = 0;
                 if (room != null) {
-                   actualTotal = room.calculatePrice(b.getNights());
+                    actualTotal = room.calculatePrice(b.getNights());
                 }
                 double ratePerNight = b.getNights() > 0 ? actualTotal / b.getNights() : 0;
-                
-                Bill bill = billingService.generateBill(b.getCustomerId(), b.getCustomerName(), 
-                           b.getRoomId(), b.getRoomType(), b.getCheckInDate(), 
-                           b.getCheckOutDate(), ratePerNight);
-                
+
+                Bill bill = billingService.generateBill(b.getCustomerId(), b.getCustomerName(),
+                        b.getRoomId(), b.getRoomType(), b.getCheckInDate(),
+                        b.getCheckOutDate(), ratePerNight);
+
                 saveBookingsToFile();
                 saveRoomsToFile();
                 return bill;
@@ -195,7 +200,8 @@ public class HotelService {
     public int getAvailableCount() {
         int count = 0;
         for (Room r : rooms) {
-            if (r.isAvailable()) count++;
+            if (r.isAvailable())
+                count++;
         }
         return count;
     }
@@ -226,14 +232,16 @@ public class HotelService {
         Object data = FileManager.loadFromFile(BOOKINGS_FILE);
         if (data instanceof ArrayList) {
             bookings = (ArrayList<Booking>) data;
-            
+
             // Rebuild map and counter
             for (Booking b : bookings) {
                 roomBookingMap.put(b.getRoomId(), b);
                 try {
                     int num = Integer.parseInt(b.getBookingId().replace("BK-", ""));
-                    if (num >= bookingCounter) bookingCounter = num + 1;
-                } catch (NumberFormatException ignored) {}
+                    if (num >= bookingCounter)
+                        bookingCounter = num + 1;
+                } catch (NumberFormatException ignored) {
+                }
             }
         }
     }

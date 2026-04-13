@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.geometry.Insets?>
+
+<VBox fx:controller="gui.BillingController" spacing="16" styleClass="main-bg" xmlns:fx="http://javafx.com/fxml/1">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Billing Management" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #424242;" />
+
+    <HBox styleClass="card-white" spacing="15" alignment="CENTER_LEFT">
+        <padding>
+            <Insets top="10" right="15" bottom="10" left="15"/>
+        </padding>
+        <Label fx:id="lblTotalRevenue" text="Total Revenue: Rs. 0.00" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1976d2;" />
+        <Separator orientation="VERTICAL" />
+        <Label fx:id="lblBillCount" text="Total Bills: 0" style="-fx-font-size: 14px;" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Label text="Search customer:" />
+        <TextField fx:id="tfSearchCustomer" prefWidth="200" promptText="Name or ID" />
+    </HBox>
+
+    <SplitPane dividerPositions="0.55" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent;">
+        <VBox spacing="10">
+            <Label text="Bill History" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+            <TableView fx:id="billTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colBillId" text="Bill ID" prefWidth="90"/>
+                    <TableColumn fx:id="colCustomer" text="Customer" prefWidth="150"/>
+                    <TableColumn fx:id="colRoom" text="Room" prefWidth="80"/>
+                    <TableColumn fx:id="colNights" text="Nights" prefWidth="60"/>
+                    <TableColumn fx:id="colTotal" text="Total (Rs.)" prefWidth="100"/>
+                    <TableColumn fx:id="colDate" text="Date" prefWidth="90"/>
+                </columns>
+            </TableView>
+        </VBox>
+        <VBox spacing="10">
+            <padding>
+                <Insets left="15"/>
+            </padding>
+            <Label text="Invoice Preview" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+            <TextArea fx:id="taInvoice" editable="false" VBox.vgrow="ALWAYS" style="-fx-font-family: monospace;" promptText="Select a record to view its complete invoice..." />
+            <Button fx:id="btnPrintInvoice" text="View Full Invoice" onAction="#handlePrintInvoice" styleClass="button-primary" maxWidth="Infinity"/>
+        </VBox>
+    </SplitPane>
+
+</VBox>

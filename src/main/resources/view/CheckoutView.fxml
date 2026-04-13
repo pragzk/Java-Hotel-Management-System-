@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.geometry.Insets?>
+
+<VBox fx:controller="gui.CheckoutController" spacing="16" styleClass="main-bg" xmlns:fx="http://javafx.com/fxml/1">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <VBox spacing="5">
+        <Label text="Checkout" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #424242;" />
+        <Label text="Select a booking from the list below to proceed with checkout." style="-fx-text-fill: #757575;" />
+    </VBox>
+
+    <TableView fx:id="checkoutTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colBookingId" text="Booking ID" prefWidth="100"/>
+            <TableColumn fx:id="colCustomer" text="Customer" prefWidth="200"/>
+            <TableColumn fx:id="colRoom" text="Room" prefWidth="100"/>
+            <TableColumn fx:id="colCheckIn" text="Check-in" prefWidth="120"/>
+            <TableColumn fx:id="colCheckOut" text="Check-out" prefWidth="120"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="16" prefHeight="200">
+        <VBox styleClass="card-white" spacing="15" HBox.hgrow="ALWAYS" style="-fx-border-color: #3f51b5; -fx-border-width: 2;">
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20"/>
+            </padding>
+            <Label text="Checkout Summary" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #3f51b5;" />
+            <GridPane hgap="15" vgap="10">
+                <Label text="Customer:" style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <Label fx:id="lblSummaryCustomer" text="-" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                
+                <Label text="Room:" style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <Label fx:id="lblSummaryRoom" text="-" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                
+                <Label text="Duration:" style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <Label fx:id="lblSummaryNights" text="-" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                
+                <Label text="Amount:" style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                <Label fx:id="lblSummaryTotal" text="-" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            </GridPane>
+            <Region VBox.vgrow="ALWAYS" />
+            <Button fx:id="btnCheckout" text="Confirm Checkout" onAction="#handleCheckout" styleClass="button-danger" maxWidth="Infinity" />
+        </VBox>
+        <TextArea fx:id="taInvoice" editable="false" HBox.hgrow="ALWAYS" promptText="Invoice will appear here after checkout..." style="-fx-font-family: monospace;" />
+    </HBox>
+
+</VBox>

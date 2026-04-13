@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane fx:controller="gui.MainController" stylesheets="@../styles/styles.css" xmlns:fx="http://javafx.com/fxml/1">
+    <top>
+        <HBox alignment="CENTER_LEFT" style="-fx-background-color: #1a237e;">
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20"/>
+            </padding>
+            <Label text="Hotel Management System" style="-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 18px;" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label text="JavaFX · MVC · Maven · File Storage" style="-fx-text-fill: #9fa8da;" />
+        </HBox>
+    </top>
+    
+    <center>
+        <TabPane fx:id="mainTabPane" tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <Tab text="Dashboard">
+                    <content>
+                        <fx:include fx:id="dashboard" source="DashboardView.fxml"/>
+                    </content>
+                </Tab>
+                <Tab text="Rooms">
+                    <content>
+                        <fx:include fx:id="room" source="RoomView.fxml"/>
+                    </content>
+                </Tab>
+                <Tab text="Booking">
+                    <content>
+                        <fx:include fx:id="booking" source="BookingView.fxml"/>
+                    </content>
+                </Tab>
+                <Tab text="Checkout">
+                    <content>
+                        <fx:include fx:id="checkout" source="CheckoutView.fxml"/>
+                    </content>
+                </Tab>
+                <Tab text="Billing">
+                    <content>
+                        <fx:include fx:id="billing" source="BillingView.fxml"/>
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+
+    <bottom>
+        <HBox style="-fx-background-color: #fafafa; -fx-border-color: #e0e0e0 transparent transparent transparent;">
+            <padding>
+                <Insets top="5" right="10" bottom="5" left="10"/>
+            </padding>
+            <Label text="● System ready  |  Data saved to data/*.lst" style="-fx-text-fill: #757575; -fx-font-size: 11px;" />
+        </HBox>
+    </bottom>
+</BorderPane>

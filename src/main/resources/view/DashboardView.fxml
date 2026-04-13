@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.geometry.Insets?>
+
+<VBox fx:controller="gui.DashboardController" spacing="16" styleClass="main-bg" xmlns:fx="http://javafx.com/fxml/1">
+    <padding>
+        <Insets top="24" right="24" bottom="24" left="24"/>
+    </padding>
+
+    <Label text="Dashboard" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #424242;" />
+
+    <HBox spacing="16" >
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT">
+            <Label text="TOTAL ROOMS" style="-fx-text-fill: #757575; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+            <Label fx:id="lblTotalRooms" text="0" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #1976d2;" />
+        </VBox>
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT">
+            <Label text="AVAILABLE" style="-fx-text-fill: #757575; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+            <Label fx:id="lblAvailableRooms" text="0" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #388e3c;" />
+        </VBox>
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT">
+            <Label text="BOOKED" style="-fx-text-fill: #757575; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+            <Label fx:id="lblBookedRooms" text="0" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #d32f2f;" />
+        </VBox>
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT">
+            <Label text="REVENUE" style="-fx-text-fill: #757575; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+            <Label fx:id="lblRevenue" text="Rs. 0.00" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #f57c00;" />
+        </VBox>
+    </HBox>
+
+    <VBox styleClass="card-white" spacing="10">
+        <padding>
+            <Insets top="15" right="20" bottom="15" left="20"/>
+        </padding>
+        <HBox alignment="CENTER_LEFT">
+            <Label text="Occupancy Rate" style="-fx-font-size: 14px; -fx-font-weight: bold;" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="lblOccupancyPercent" text="0.0 %" style="-fx-font-weight: bold; -fx-text-fill: #616161;" />
+        </HBox>
+        <ProgressBar fx:id="occupancyBar" progress="0.0" maxWidth="Infinity" />
+    </VBox>
+
+    <VBox spacing="10" VBox.vgrow="ALWAYS">
+        <Label text="Active Bookings" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #424242;" />
+        <TableView fx:id="dashboardTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colDashBookingId" text="Booking ID" prefWidth="100"/>
+                <TableColumn fx:id="colDashCustomer" text="Customer" prefWidth="200"/>
+                <TableColumn fx:id="colDashRoom" text="Room" prefWidth="100"/>
+                <TableColumn fx:id="colDashCheckIn" text="Check-in" prefWidth="120"/>
+                <TableColumn fx:id="colDashCheckOut" text="Check-out" prefWidth="120"/>
+            </columns>
+        </TableView>
+    </VBox>
+</VBox>
